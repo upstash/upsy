@@ -1,0 +1,56 @@
+{
+  "name": "@upstash/openclaw-upsy",
+  "version": "0.1.0",
+  "description": "Give OpenClaw your Gmail, Calendar, Drive, Slack, Notion and more through Upsy: one sign-in, and you choose what it can touch.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://upsy.ai/guides/openclaw",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/upstash/upsy.git",
+    "directory": "plugins/openclaw"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "upsy",
+    "mcp",
+    "gmail",
+    "google-calendar",
+    "slack",
+    "notion"
+  ],
+  "files": [
+    "dist",
+    "!dist/*.test.js",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test \"dist/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.13",
+      "minGatewayVersion": "2026.11.13"
+    },
+    "build": {
+      "openclawVersion": "2026.11.13",
+      "pluginSdkVersion": "2026.11.13"
+    },
+    "install": {
+      "clawhubSpec": "@upstash/openclaw-upsy",
+      "minHostVersion": ">=2026.11.13"
+    }
+  }
+}

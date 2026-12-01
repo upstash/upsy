@@ -7,6 +7,7 @@ browser with the access you choose.
 - [Core application source](https://github.com/upstash/upsy-core)
 - [ChatGPT plugin](plugins/chatgpt/)
 - [Cursor and Grok Bot plugin](plugins/cursor/)
+- [OpenClaw plugin](plugins/openclaw/)
 
 ## ChatGPT plugin
 
@@ -33,3 +34,12 @@ The OAuth MCP plugin and Use Upsy skill live in `plugins/cursor/`. The root
 [package README](plugins/cursor/README.md) for local installation, authentication,
 test cases, team distribution, and marketplace submission. The Cursor package
 is MIT-licensed.
+
+## OpenClaw plugin
+
+The `@upstash/openclaw-upsy` code plugin for ClawHub lives in
+`plugins/openclaw/`. It adds `openclaw upsy setup`, which saves Upsy as
+OpenClaw's `upsy` MCP server and signs in through OAuth, and
+`openclaw upsy status`. It has no runtime dependencies and holds no
+credentials. See the [package README](plugins/openclaw/README.md) for
+installation, development, and publishing. The OpenClaw package is MIT-licensed.
