@@ -1,0 +1,62 @@
+{
+  "name": "@upstash/upsy",
+  "version": "0.1.0",
+  "description": "Use Upsy from your code: your Gmail, Calendar, Drive, Slack, memory, files and more, with an API key and the access you choose.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://upsy.ai/guides/upsy-api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/upstash/upsy.git",
+    "directory": "sdk"
+  },
+  "keywords": [
+    "upsy",
+    "mcp",
+    "ai-sdk",
+    "agents",
+    "gmail",
+    "google-calendar",
+    "slack",
+    "notion"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ai": {
+      "types": "./dist/ai.d.ts",
+      "default": "./dist/ai.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/*.test.*",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test \"dist/**/*.test.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.3.1"
+  },
+  "peerDependencies": {
+    "ai": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "ai": "^7.1.0",
+    "typescript": "^5.7.0"
+  }
+}

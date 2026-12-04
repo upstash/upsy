@@ -5,9 +5,16 @@ browser with the access you choose.
 
 - [Upsy](https://upsy.ai/home)
 - [Core application source](https://github.com/upstash/upsy-core)
+- [TypeScript SDK](sdk/)
 - [ChatGPT plugin](plugins/chatgpt/)
 - [Cursor and Grok Bot plugin](plugins/cursor/)
 - [OpenClaw plugin](plugins/openclaw/)
+
+## TypeScript SDK
+
+`@upstash/upsy` lives in `sdk/`. It calls Upsy from your own code with an API
+key: `upsy.listTools()`, `upsy.call(name, args)`, and `upsyTools()` for the
+Vercel AI SDK. See the [package README](sdk/README.md). The SDK is MIT-licensed.
 
 ## ChatGPT plugin
 
