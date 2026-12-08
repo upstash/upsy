@@ -45,8 +45,8 @@ is MIT-licensed.
 ## OpenClaw plugin
 
 The `@upstash/openclaw-upsy` code plugin for ClawHub lives in
-`plugins/openclaw/`. It adds `openclaw upsy setup`, which saves Upsy as
-OpenClaw's `upsy` MCP server and signs in through OAuth, and
-`openclaw upsy status`. It has no runtime dependencies and holds no
+`plugins/openclaw/`. It declares Upsy as OpenClaw's `upsy` MCP server, so
+OpenClaw adds the server while the plugin is enabled and signs in through
+OAuth from the plugin's page. It has no runtime dependencies and holds no
 credentials. See the [package README](plugins/openclaw/README.md) for
 installation, development, and publishing. The OpenClaw package is MIT-licensed.
