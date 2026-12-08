@@ -18,16 +18,24 @@ OpenClaw's Gateway keeps running while you sign in. This plugin needs OpenClaw 2
 
 ## OpenClaw on another computer
 
-If OpenClaw runs on a server or another computer, the sign-in's last page won't load in your browser, as it goes back to OpenClaw at `127.0.0.1`. Start the sign-in with `openclaw mcp login upsy` on that computer, copy the last page's address from your browser, and finish it there:
+If OpenClaw runs on a server or another computer, the sign-in's last page won't load in your browser, as it goes back to OpenClaw at `127.0.0.1`. Sign in from a terminal on that computer instead of the plugin page:
+
+```bash
+openclaw mcp login upsy
+```
+
+It prints a link and returns. Open the link in your browser, sign in to Upsy and click **Allow**. When the last page fails to load, copy its full address from the browser, and finish on the computer where OpenClaw runs, with its Gateway still running:
 
 ```bash
 openclaw mcp login upsy --callback-url '<the address you copied>'
 ```
 
+This works only for a sign-in started with `openclaw mcp login upsy`. The address from a sign-in started on the plugin page is refused as expired.
+
 ## What the plugin adds
 
-- It declares Upsy as the `upsy` MCP server: `https://upsy.ai/connect` over Streamable HTTP, signed in with OAuth. OpenClaw adds the server while the plugin is enabled, and drops it when you disable or uninstall the plugin.
-- It writes nothing to `mcp.servers` in OpenClaw's config, so Upsy doesn't appear in **Settings › MCP** or `openclaw mcp list`, which show only servers saved there. Its sign-in is on the plugin's page.
+- It declares Upsy as the `upsy` MCP server: `https://upsy.ai/connect` over Streamable HTTP, signed in with OAuth. OpenClaw adds the server while the plugin is enabled, and drops it when you disable or uninstall the plugin. An `upsy` server saved in OpenClaw's config replaces the plugin's and stays after the plugin is gone.
+- It writes nothing to `mcp.servers` in OpenClaw's config, so Upsy doesn't appear in **Settings › MCP**, `openclaw mcp list` or `openclaw mcp status`, which show only servers saved there. To see whether OpenClaw is signed in, open the plugin's page.
 - It has no commands and no settings, and its entry registers nothing. OpenClaw holds the sign-in.
 
 Upsy's tools reach OpenClaw's agents as `upsy__` followed by the tool's name, such as `upsy__search_threads`.
@@ -54,6 +62,12 @@ openclaw mcp tools upsy --exclude 'send_message,email_trash'
 ```bash
 openclaw mcp logout upsy
 openclaw plugins uninstall upsy
+```
+
+If Upsy is also saved in OpenClaw's config, from 0.1's `openclaw upsy setup` or from hiding tools above, remove it too. Uninstalling the plugin leaves it in place:
+
+```bash
+openclaw mcp unset upsy
 ```
 
 ## Development
