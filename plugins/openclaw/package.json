@@ -1,6 +1,6 @@
 {
   "name": "@upstash/openclaw-upsy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Give OpenClaw your Gmail, Calendar, Drive, Slack, Notion and more through Upsy: one sign-in, and you choose what it can touch.",
   "license": "MIT",
   "type": "module",
@@ -41,16 +41,16 @@
       "./dist/index.js"
     ],
     "compat": {
-      "pluginApi": ">=2026.11.13",
-      "minGatewayVersion": "2026.11.13"
+      "pluginApi": ">=2026.12.1",
+      "minGatewayVersion": "2026.12.1"
     },
     "build": {
-      "openclawVersion": "2026.11.13",
-      "pluginSdkVersion": "2026.11.13"
+      "openclawVersion": "2026.12.1",
+      "pluginSdkVersion": "2026.12.1"
     },
     "install": {
       "clawhubSpec": "@upstash/openclaw-upsy",
-      "minHostVersion": ">=2026.11.13"
+      "minHostVersion": ">=2026.12.1"
     }
   }
 }
