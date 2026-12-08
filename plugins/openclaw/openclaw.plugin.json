@@ -4,16 +4,16 @@
   "description": "Your Gmail, Calendar, Drive, Slack, Notion and more through Upsy: one sign-in, and you choose what OpenClaw can touch.",
   "categories": ["inbox-collaboration"],
   "activation": {
-    "onStartup": false,
-    "onCommands": ["upsy"]
+    "onStartup": false
   },
-  "cliCommands": [
-    {
-      "name": "upsy",
-      "description": "Connect OpenClaw to your Upsy",
-      "hasSubcommands": true
+  "mcpServers": {
+    "upsy": {
+      "transport": "streamable-http",
+      "url": "https://upsy.ai/connect",
+      "auth": "oauth",
+      "description": "Your apps through Upsy. Sign in to choose what OpenClaw can use."
     }
-  ],
+  },
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
