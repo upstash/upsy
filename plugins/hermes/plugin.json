@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "upsy",
+  "version": "0.1.0",
+  "description": "Connect Hermes to your Upsy memory, files, connected accounts, and cloud browser with the access you choose.",
+  "author": {
+    "name": "Upstash",
+    "email": "support@upstash.com",
+    "url": "https://upstash.com"
+  },
+  "homepage": "https://upsy.ai/home",
+  "repository": "https://github.com/upstash/upsy",
+  "license": "MIT",
+  "keywords": ["upsy", "mcp", "memory", "files", "email", "calendar", "productivity"]
+}
