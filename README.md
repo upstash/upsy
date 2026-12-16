@@ -9,6 +9,7 @@ browser with the access you choose.
 - [ChatGPT plugin](plugins/chatgpt/)
 - [Cursor and Grok Bot plugin](plugins/cursor/)
 - [OpenClaw plugin](plugins/openclaw/)
+- [Hermes plugin](plugins/hermes/)
 
 ## TypeScript SDK
 
@@ -50,3 +51,12 @@ OpenClaw adds the server while the plugin is enabled and signs in through
 OAuth from the plugin's page. It has no runtime dependencies and holds no
 credentials. See the [package README](plugins/openclaw/README.md) for
 installation, development, and publishing. The OpenClaw package is MIT-licensed.
+
+## Hermes plugin
+
+The package for the Hermes plugin catalog lives in `plugins/hermes/`. It is a
+portable Agent Plugins package: it declares Upsy as Hermes's `upsy` MCP server
+and includes the **Use Upsy** skill. It has no code and holds no credentials;
+Hermes signs in through OAuth with `hermes mcp add`. See the
+[package README](plugins/hermes/README.md) for installation, sign-in, and
+catalog submission. The Hermes package is MIT-licensed.
