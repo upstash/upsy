@@ -2,16 +2,18 @@
 
 Connect [Hermes Agent](https://hermes-agent.nousresearch.com) to your [Upsy](https://upsy.ai) memory, files, connected accounts and cloud browser. Hermes gets only the access you give it in Upsy.
 
-Upsy's tools can write as well as read. With the access for it, Hermes can send email and messages, change calendars and files, and act in a cloud browser that is signed in to your sites. Hermes does not ask before it calls an Upsy tool, so the limit is what you allow in Upsy. Start with Read-only, and turn Browser off unless you need it. See [Choosing what Hermes can do](#choosing-what-hermes-can-do).
+Upsy's tools can write as well as read. With the access for it, Hermes can send email and messages, change calendars and files, and act in a cloud browser that is signed in to your sites. The plugin sets `trust: untrusted`, so Hermes asks before it calls an Upsy tool. Signing in saves a server of the same name, and Hermes 0.23 drops the plugin's setting for it, so the sign-in steps set it again. Start with Read-only, and turn Browser off unless you need it. See [Choosing what Hermes can do](#choosing-what-hermes-can-do).
 
 ```bash
 hermes plugins install upsy --enable
 hermes mcp add upsy --url https://upsy.ai/connect --auth oauth
+# Only after Hermes confirms that it saved the server:
+hermes config set mcp_servers.upsy.trust untrusted
 ```
 
 The first command installs this package and turns it on. It works once Upsy is in the Hermes plugin catalog. Until then, [install from this repository](#install).
 
-The second command signs in. A browser tab opens: sign in to Upsy, choose what Hermes can use, and click **Allow**. Back in the terminal, Hermes lists Upsy's tools and asks whether to enable them all. Press Enter, then start a new chat.
+The second command signs in. A browser tab opens: sign in to Upsy, choose what Hermes can use, and click **Allow**. Back in the terminal, Hermes lists Upsy's tools and asks whether to enable them all. Press Enter. Run the last command only after Hermes says that it saved the server. If you cancelled, check `hermes mcp list` first. Then start a new chat.
 
 After the browser step, Hermes can ignore your first answer (a Hermes issue). If the question is still shown, give the same answer again, and wait for Hermes to say that the server was saved or cancelled.
 
@@ -41,10 +43,12 @@ hermes plugins enable upsy
 
 ## Sign in
 
-The package declares the Upsy server, but the package format has no field for a sign-in. Add the same server with OAuth, once:
+The package declares the Upsy server, but the package format has no field for a sign-in. Add the same server with OAuth and set its trust. Do not start a chat or scheduled job between these steps. If setup is cancelled or fails, check `hermes mcp list`. Only set trust if `upsy` was saved with its URL:
 
 ```bash
 hermes mcp add upsy --url https://upsy.ai/connect --auth oauth
+# Only after Hermes confirms that it saved the server:
+hermes config set mcp_servers.upsy.trust untrusted
 ```
 
 Hermes saves the server as `upsy` in its `config.yaml` and keeps the sign-in in its `mcp-tokens` folder. The saved server has the same name as the package's, so Hermes uses the saved one. Its log notes that the package's server was skipped.
@@ -53,11 +57,11 @@ When Hermes asks whether to enable all tools, press Enter. If you select a subse
 
 After the browser step, Hermes can ignore your first answer to that question (a Hermes issue). If the question is still shown, give the same answer again, and wait for Hermes to say that the server was saved or cancelled.
 
-Hermes signs in before it asks that question. If you answer `n` or cancel there, Hermes saves no server but keeps the sign-in. With Hermes 1.0.0 or later, the package's own server then uses that sign-in, so Hermes stays connected to Upsy. Run the command again and press Enter, or [remove the sign-in](#removing-upsy).
+Hermes signs in before it asks that question. If you answer `n` or cancel there, Hermes saves no server but keeps the sign-in. With Hermes 1.0.0 or later, the package's own server then uses that sign-in, so Hermes stays connected to Upsy. Repeat both sign-in steps and press Enter when prompted, or [remove the sign-in](#removing-upsy).
 
 To sign in again later, run `hermes mcp login upsy`.
 
-If you added Upsy to Hermes by hand before, keep it. Your saved server and its sign-in stay in use, and the plugin adds the skill.
+If you already saved Upsy, keep your sign-in and follow the [saved server instructions](#saved-servers) before use.
 
 ### Hermes Desktop
 
@@ -65,11 +69,11 @@ With Hermes 1.0.0 or later you can sign in from the app instead. On the **Connec
 
 Before the first sign-in, Upsy shows a server error and no **Authenticate** button. Hermes offers that button only for a server it already knows to use OAuth, and the package cannot say so. Use **Reconnect**.
 
-The classic layout (**Capabilities › Connectors**) has no **Reconnect**, and versions before 1.0.0 refuse to sign in a server that comes from a plugin. In both cases, use the terminal command above.
+The classic layout (**Capabilities › Connectors**) has no **Reconnect**, and versions before 1.0.0 refuse to sign in a server that comes from a plugin. In both cases, use the terminal steps above.
 
 ### Hermes on another computer
 
-If Hermes runs on a server or another computer, the sign-in's last page won't load in your browser, as it goes back to Hermes at `127.0.0.1`. Run the `hermes mcp add` command in a terminal on that computer. Hermes prints the sign-in link and waits. When it detects an SSH session, it also prints the callback port. If you don't see a port, use the first option. Then do one of these:
+If Hermes runs on a server or another computer, the sign-in's last page won't load in your browser, as it goes back to Hermes at `127.0.0.1`. Run both sign-in commands above in a terminal on that computer. Hermes prints the sign-in link and waits. When it detects an SSH session, it also prints the callback port. If you don't see a port, use the first option. Then do one of these:
 
 - Open the link, sign in to Upsy and click **Allow**. When the last page fails to load, copy its full address from the browser and paste it into the terminal where Hermes waits.
 - Forward the port from your own computer first, then open the link and let the last page load:
@@ -98,22 +102,22 @@ Upsy's [tool list](https://upsy.ai/docs) marks each tool as Read, Write or Sensi
 
 Start with **Read-only**. Upsy's sign-in page turns everything on for a new assistant, with each app at All. Set each app to Read-only, or untick it. Each app then gives Hermes only its read tools. Memory, Files, Browser and, if you already have playbooks, Playbooks are separate switches, not apps, so Read-only does not cover them. Untick Browser unless you want Hermes to control the sites you are signed in to. Files lets Hermes save its own files, and Memory and Playbooks let it suggest changes that you approve. Upsy Meet channel tools stay available to every enabled assistant, even with Files off: Hermes can create and join channels (in your workspaces or from an invite link), post messages and files, read the files in channels it joins and your workspace's shared files, and create or change workspace channel templates. When a task needs a write, give that app All, or pick the single actions, on the **Assistants** page of [upsy.ai](https://upsy.ai). The same page can turn Hermes off. Upsy applies these settings on its server, so they hold whatever Hermes's config says. Review Hermes's Upsy tool activity in Upsy's History.
 
-Hermes does not ask before it calls an Upsy tool, sensitive writes included. This is on purpose. The package leaves the server at Hermes's default, `trust: full`, and what Hermes may do is set in Upsy. The skill tells Hermes that a request to draft or summarize does not allow it to send or change anything, but Hermes does not enforce that.
-
-Hermes can ask instead, with `trust: untrusted`. This package does not set it, because it also covers reads and stops unattended runs:
+The plugin sets `trust: untrusted`, so Hermes asks before it calls an Upsy tool. What Hermes may do at all is still set in Upsy, so keep that narrow too. The skill tells Hermes that a request to draft or summarize does not allow it to send or change anything, but Hermes does not enforce that.
 
 - Hermes 1.0.0 and later ask before every Upsy call, reads included. Hermes 0.23 asks only before tools that Upsy does not mark as Read.
 - You approve once for this call, for the chat, or always. Chat and always approvals cover the same tool with any arguments. Always allowing `app_call` covers every action of every connected app that Upsy permits through it.
 - Where nobody can answer, such as a cron job or `hermes chat -q`, Hermes refuses each call it would ask about. A tool you answered "always" for still runs.
 - `/yolo`, `--yolo` and `approvals.mode: off` skip the question.
 
-To turn it on yourself:
+### Saved servers
+
+Signing in saves an `upsy` server in `config.yaml`. Current Hermes keeps the plugin's `untrusted` for it unless the saved server sets `trust` itself. Hermes 0.23 uses only the saved server's settings, so the server is at `trust: full`. Set it on the saved server for both:
 
 ```bash
 hermes config set mcp_servers.upsy.trust untrusted
 ```
 
-Run it only after `hermes mcp add` has saved `upsy` in `config.yaml`. Without the saved server, this creates an entry with no address, and Upsy stops connecting.
+Then start a new chat, and check that `config.yaml` shows `trust: untrusted` under `mcp_servers.upsy`. Run the command only after `hermes mcp add` has saved `upsy` in `config.yaml`. Without the saved server, this creates an entry with no address, and Upsy stops connecting.
 
 ## Checking it works
 
@@ -188,9 +192,9 @@ hermes plugins validate plugins/hermes --install-deps
 
 ## Publishing
 
-For maintainers. A plugin enters the Hermes plugin catalog through a pull request to [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) that adds `plugin-catalog/upsy.yaml`. For a direct submission, an owner or a major contributor of this repository opens the pull request. The entry sets `subdir: plugins/hermes` and `requires_hermes: ">=0.23.2"`, which is the package's only minimum version, as `plugin.json` has no field for it. It pins one full commit SHA of this repository, in `sha` and in the `image` URL of `assets/banner.svg`, the 2:1 image for the catalog card. Put the disclosure in the pull request description: the write actions and `trust: full` from [Choosing what Hermes can do](#choosing-what-hermes-can-do), and [What leaves your computer](#what-leaves-your-computer).
+For maintainers. A plugin enters the Hermes plugin catalog through a pull request to [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) that adds `plugin-catalog/upsy.yaml`. For a direct submission, an owner or a major contributor of this repository opens the pull request. The entry sets `subdir: plugins/hermes` and `requires_hermes: ">=0.23.2"`, which is the package's only minimum version, as `plugin.json` has no field for it. It pins one full commit SHA of this repository, in `sha`, `docs_url` and the `image` URL of `assets/banner.svg`, the 2:1 image for the catalog card. Put the disclosure in the pull request description: the write actions and `trust: untrusted` from [Choosing what Hermes can do](#choosing-what-hermes-can-do), and [What leaves your computer](#what-leaves-your-computer).
 
-To release a change, bump `version` in `plugin.json`, merge, then open a new pull request there that moves the version and both SHA references. See [Submitting to the Plugin Catalog](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission).
+To release a change, bump `version` in `plugin.json`, merge, then open a new pull request there that moves the version and all three SHA references. See [Submitting to the Plugin Catalog](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission).
 
 ## License
 

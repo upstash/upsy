@@ -1,7 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "upsy",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "upsy": { "trust": "untrusted" }
+      }
+    }
+  },
   "description": "Connect Hermes to your Upsy memory, files, connected accounts, and cloud browser with the access you choose.",
   "author": {
     "name": "Upstash",
