@@ -2,6 +2,9 @@
   "id": "upsy",
   "name": "Upsy",
   "description": "Your Gmail, Calendar, Drive, Slack, Notion and more through Upsy: one sign-in, and you choose what OpenClaw can touch.",
+  "homepage": "https://upsy.ai/home",
+  "privacyPolicyUrl": "https://upsy.ai/privacy",
+  "termsOfServiceUrl": "https://upsy.ai/terms",
   "categories": ["inbox-collaboration"],
   "activation": {
     "onStartup": false
