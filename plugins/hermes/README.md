@@ -188,7 +188,7 @@ Run the check the Hermes catalog runs, from the repository root:
 hermes plugins validate plugins/hermes --install-deps
 ```
 
-`skills/use-upsy/SKILL.md` is a copy of the skill in `plugins/cursor` and `plugins/chatgpt`. Hermes loads only files inside the package, and a catalog install checks out only this folder, so a link to another folder would not load. Change the three copies together.
+`skills/use-upsy/SKILL.md` started as a copy of the skill in `plugins/cursor` and `plugins/chatgpt`, but is narrower: the Hermes catalog requires that it loads only when the user names Upsy or uses an account already connected through it, and that it suggests connecting accounts only when the user asks about Upsy. Hermes loads only files inside the package, and a catalog install checks out only this folder, so a link to another folder would not load. Carry other changes across the three copies, but keep these limits here.
 
 ## Publishing
 
